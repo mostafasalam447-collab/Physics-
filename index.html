@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسائل الفيزيا — Delta Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Arabic:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #05080f;
+  --surface:  #0b1120;
+  --card:     #0f1928;
+  --border:   #162038;
+  --cyan:     #00d4ff;
+  --purple:   #a78bfa;
+  --green:    #34d399;
+  --amber:    #fbbf24;
+  --red:      #f87171;
+  --white:    #e2e8f0;
+  --soft:     #94a3b8;
+  --muted:    #475569;
+  --font-ar:  'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-en:  'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-code:'Courier New', Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-ar);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: .4;
+}
+
+/* ── HERO ─────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,212,255,.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: .7; transform: translate(-50%,-60%) scale(1); }
+  50%      { opacity: 1;  transform: translate(-50%,-60%) scale(1.1); }
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(0,212,255,.1);
+  border: 1px solid rgba(0,212,255,.3);
+  border-radius: 100px;
+  padding: .35rem 1rem;
+  font-size: .8rem;
+  color: var(--cyan);
+  letter-spacing: .08em;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.hero h1 .line1 { color: var(--white); }
+.hero h1 .line2 {
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--soft);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+}
+
+.sheets-nav {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  justify-content: center;
+  position: relative;
+}
+
+.sheet-pill {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .6rem 1.4rem;
+  border-radius: 100px;
+  border: 1px solid;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+}
+
+.sheet-pill:hover { transform: translateY(-2px); }
+
+.pill-cyan   { border-color: rgba(0,212,255,.4);   color: var(--cyan);   background: rgba(0,212,255,.08); }
+.pill-green  { border-color: rgba(52,211,153,.4);  color: var(--green);  background: rgba(52,211,153,.08); }
+.pill-amber  { border-color: rgba(251,191,36,.4);  color: var(--amber);  background: rgba(251,191,36,.08); }
+.pill-purple { border-color: rgba(167,139,250,.4); color: var(--purple); background: rgba(167,139,250,.08); }
+
+.pill-cyan:hover   { background: rgba(0,212,255,.15);   box-shadow: 0 0 20px rgba(0,212,255,.2); }
+.pill-green:hover  { background: rgba(52,211,153,.15);  box-shadow: 0 0 20px rgba(52,211,153,.2); }
+.pill-amber:hover  { background: rgba(251,191,36,.15);  box-shadow: 0 0 20px rgba(251,191,36,.2); }
+.pill-purple:hover { background: rgba(167,139,250,.15); box-shadow: 0 0 20px rgba(167,139,250,.2); }
+
+/* ── SCROLL INDICATOR ─────────────────── */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  color: var(--muted); font-size: .75rem;
+  animation: fadeInUp 1s 1s both;
+}
+
+.scroll-hint::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scroll 2s ease-in-out infinite;
+}
+
+@keyframes scroll { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(.6)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateX(-50%) translateY(20px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+
+/* ── LAYOUT ───────────────────────────── */
+main { position: relative; z-index: 1; }
+
+.section {
+  padding: 5rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── CHAPTER HEADER ───────────────────── */
+.chapter-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  border: 1px solid;
+  margin-bottom: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: .04;
+}
+
+.chapter-header .ch-icon { font-size: 2rem; }
+
+.chapter-header .ch-text { flex: 1; }
+.chapter-header .ch-text h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.chapter-header .ch-text span {
+  font-family: var(--font-en);
+  font-size: .9rem;
+  opacity: .6;
+  letter-spacing: .05em;
+}
+
+.chapter-header .ch-count {
+  font-family: var(--font-code);
+  font-size: .8rem;
+  padding: .3rem .8rem;
+  border-radius: 100px;
+  border: 1px solid currentColor;
+  opacity: .6;
+}
+
+/* colors per chapter */
+.ch-cyan   { border-color: rgba(0,212,255,.3);   color: var(--cyan); }
+.ch-cyan::before   { background: var(--cyan); }
+.ch-green  { border-color: rgba(52,211,153,.3);  color: var(--green); }
+.ch-green::before  { background: var(--green); }
+.ch-amber  { border-color: rgba(251,191,36,.3);  color: var(--amber); }
+.ch-amber::before  { background: var(--amber); }
+.ch-purple { border-color: rgba(167,139,250,.3); color: var(--purple); }
+.ch-purple::before { background: var(--purple); }
+
+/* ── PROBLEM CARD ─────────────────────── */
+.problem-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.problem-card:hover {
+  border-color: rgba(255,255,255,.1);
+  box-shadow: 0 8px 40px rgba(0,0,0,.4);
+}
+
+.problem-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255,255,255,.02);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.prob-num {
+  font-family: var(--font-code);
+  font-size: .85rem;
+  padding: .3rem .7rem;
+  border-radius: 8px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.num-cyan   { background: rgba(0,212,255,.15);   color: var(--cyan); }
+.num-green  { background: rgba(52,211,153,.15);  color: var(--green); }
+.num-amber  { background: rgba(251,191,36,.15);  color: var(--amber); }
+.num-purple { background: rgba(167,139,250,.15); color: var(--purple); }
+
+.prob-title { flex: 1; }
+.prob-title strong { font-size: 1rem; display: block; }
+.prob-title em { font-style: normal; font-size: .82rem; color: var(--soft); font-family: var(--font-en); }
+
+.prob-toggle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem;
+  transition: transform .3s, background .3s;
+  flex-shrink: 0;
+}
+
+.problem-card.open .prob-toggle { transform: rotate(180deg); background: rgba(255,255,255,.08); }
+
+.problem-body {
+  display: none;
+  padding: 1.5rem;
+}
+
+.problem-card.open .problem-body { display: block; }
+
+/* ── GIVEN BOX ────────────────────────── */
+.given-box {
+  background: rgba(0,0,0,.3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  border-right: 3px solid;
+}
+
+.given-box h4 {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: .6rem;
+  opacity: .6;
+}
+
+.given-box ul { list-style: none; }
+.given-box ul li {
+  font-family: var(--font-code);
+  font-size: .88rem;
+  color: var(--soft);
+  padding: .15rem 0;
+}
+
+/* ── FORMULA BOX ──────────────────────── */
+.formula-box {
+  background: rgba(0,0,0,.5);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.2rem;
+  border: 1px solid rgba(255,255,255,.05);
+}
+
+.formula-box .formula {
+  font-family: var(--font-code);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+
+.formula-box .formula-desc {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* ── STEPS ────────────────────────────── */
+.steps { margin-bottom: 1.2rem; }
+
+.step {
+  display: flex; gap: 1rem;
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: .4rem;
+  align-items: flex-start;
+}
+
+.step:nth-child(odd)  { background: rgba(255,255,255,.02); }
+.step:nth-child(even) { background: rgba(255,255,255,.03); }
+
+.step-num {
+  font-family: var(--font-code);
+  font-size: .75rem;
+  font-weight: 700;
+  min-width: 22px; height: 22px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: .1rem;
+}
+
+.step-text {
+  font-size: .93rem;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.step-text code {
+  font-family: var(--font-code);
+  background: rgba(255,255,255,.06);
+  padding: .1rem .4rem;
+  border-radius: 5px;
+  font-size: .85rem;
+  color: var(--white);
+}
+
+/* ── ANSWER BOX ───────────────────────── */
+.answer-box {
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-code);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+  border: 1.5px solid;
+}
+
+/* ── NOTE / WARNING ───────────────────── */
+.note {
+  border-radius: 10px;
+  padding: .8rem 1rem;
+  font-size: .88rem;
+  margin-bottom: 1rem;
+  border: 1px solid;
+  border-right: 3px solid;
+}
+
+.note-amber { border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.05); color: var(--amber); }
+.note-red   { border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.05); color: var(--red); }
+.note-green { border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.05); color: var(--green); }
+
+/* ── TABLE ────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: .88rem;
+}
+
+.data-table th {
+  background: rgba(255,255,255,.05);
+  padding: .7rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.data-table td {
+  padding: .65rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  color: var(--soft);
+}
+
+.data-table tr:hover td { background: rgba(255,255,255,.02); }
+
+.data-table code {
+  font-family: var(--font-code);
+  font-size: .85rem;
+  color: var(--white);
+}
+
+/* ── DIVIDER ──────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 4rem 0;
+}
+
+/* ── SUMMARY GRID ─────────────────────── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  transition: all .25s;
+}
+
+.summary-card:hover {
+  border-color: rgba(255,255,255,.12);
+  transform: translateY(-2px);
+}
+
+.summary-card .sc-label {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: .5rem;
+  opacity: .6;
+}
+
+.summary-card .sc-formula {
+  font-family: var(--font-code);
+  font-size: .95rem;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+
+.summary-card .sc-unit {
+  font-size: .8rem;
+  color: var(--muted);
+  font-family: var(--font-en);
+}
+
+/* ── CONVERSIONS ──────────────────────── */
+.conv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.conv-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: .9rem 1.1rem;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+
+.conv-card .from-to {
+  font-family: var(--font-code);
+  font-size: .9rem;
+  color: var(--amber);
+}
+
+.conv-card .factor {
+  font-family: var(--font-code);
+  font-size: .82rem;
+  color: var(--white);
+}
+
+.conv-card .example {
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+/* ── FOOTER ───────────────────────────── */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--muted);
+  font-size: .85rem;
+  border-top: 1px solid var(--border);
+}
+
+footer span { color: var(--cyan); }
+
+/* ── STICKY TOC ───────────────────────── */
+.toc {
+  position: fixed;
+  right: 1.5rem; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: .5rem;
+  z-index: 100;
+}
+
+.toc-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  cursor: pointer;
+  transition: all .3s;
+  background: transparent;
+}
+
+.toc-dot.active, .toc-dot:hover { border-color: var(--cyan); background: var(--cyan); }
+
+@media (max-width: 768px) { .toc { display: none; } }
+
+/* ── PROGRESS BAR ─────────────────────── */
+#progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 999;
+  transition: transform .1s;
+}
+
+/* ── SEARCH ───────────────────────────── */
+.search-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5,8,15,.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: .8rem 2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.search-input {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .6rem 1rem;
+  color: var(--white);
+  font-family: var(--font-ar);
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .2s;
+  max-width: 400px;
+}
+
+.search-input:focus { border-color: var(--cyan); }
+.search-input::placeholder { color: var(--muted); }
+
+.search-count {
+  font-family: var(--font-code);
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* ── ANIMATIONS ───────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .5s, transform .5s;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── THEME ACCENTS ─────────────────────── */
+.accent-cyan   { color: var(--cyan);   }
+.accent-green  { color: var(--green);  }
+.accent-amber  { color: var(--amber);  }
+.accent-purple { color: var(--purple); }
+.bg-cyan   { background: rgba(0,212,255,.08); }
+.bg-green  { background: rgba(52,211,153,.08); }
+.bg-amber  { background: rgba(251,191,36,.08); }
+.bg-purple { background: rgba(167,139,250,.08); }
+
+.border-cyan   { border-color: rgba(0,212,255,.3) !important; }
+.border-green  { border-color: rgba(52,211,153,.3) !important; }
+.border-amber  { border-color: rgba(251,191,36,.3) !important; }
+.border-purple { border-color: rgba(167,139,250,.3) !important; }
+
+.ans-cyan   { border-color:var(--cyan);   background:rgba(0,212,255,.08);   color:var(--cyan); }
+.ans-green  { border-color:var(--green);  background:rgba(52,211,153,.08);  color:var(--green); }
+.ans-amber  { border-color:var(--amber);  background:rgba(251,191,36,.08);  color:var(--amber); }
+.ans-purple { border-color:var(--purple); background:rgba(167,139,250,.08); color:var(--purple); }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- TOC dots -->
+<nav class="toc" id="toc">
+  <div class="toc-dot active" onclick="scrollToSection('s1')" title="Sheet 1"></div>
+  <div class="toc-dot" onclick="scrollToSection('s3')" title="Sheet 3"></div>
+  <div class="toc-dot" onclick="scrollToSection('s4')" title="Sheet 4"></div>
+  <div class="toc-dot" onclick="scrollToSection('s2')" title="Sheet 2"></div>
+  <div class="toc-dot" onclick="scrollToSection('summary')" title="Summary"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Delta Capital Physics</div>
+  <h1>
+    <div class="line1">مسائل الفيزيا</div>
+    <div class="line2">بالشرح الكامل</div>
+  </h1>
+  <p>كل مسائل الشيتات الأربعة بالخطوات والشرح — عربي وإنجليزي</p>
+  <div class="sheets-nav">
+    <a class="sheet-pill pill-cyan"   href="#s1">📐 Sheet 1 — التحليل الأبعادي</a>
+    <a class="sheet-pill pill-amber"  href="#s3">🔢 Sheet 3 — الوحدات</a>
+    <a class="sheet-pill pill-green"  href="#s4">💧 Sheet 4 — الضغط والسوائل</a>
+    <a class="sheet-pill pill-purple" href="#s2">⚙️ Sheet 2 — الإجهاد</a>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+  <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث عن مسألة أو قانون..." oninput="doSearch()">
+  <span class="search-count" id="searchCount"></span>
+</div>
+
+<main>
+
+<!-- ════════════════ SHEET 1 ════════════════ -->
+<section class="section" id="s1">
+  <div class="chapter-header ch-cyan fade-in">
+    <span class="ch-icon">📐</span>
+    <div class="ch-text">
+      <h2>Sheet 1 — التحليل الأبعادي</h2>
+      <span>Dimensional Analysis</span>
+    </div>
+    <span class="ch-count">6 مسائل</span>
+  </div>
+
+  <div class="note note-amber fade-in">
+    <strong>🔑 القاعدة الذهبية:</strong> كل معادلة فيزيائية لازم الأبعاد في الطرفين الأيمن والأيسر تتساوى — لو مش متساوية المعادلة غلط.
+    <br><em>Golden Rule: Both sides of any equation must have equal dimensions.</em>
+  </div>
+
+  <table class="data-table fade-in">
+    <thead><tr><th>الكمية</th><th>الرمز</th><th>الأبعاد</th><th>الوحدة</th></tr></thead>
+    <tbody>
+      <tr><td>الطول</td><td><code>L</code></td><td><code>[L]</code></td><td><code>m</code></td></tr>
+      <tr><td>الكتلة</td><td><code>M</code></td><td><code>[M]</code></td><td><code>kg</code></td></tr>
+      <tr><td>الزمن</td><td><code>T</code></td><td><code>[T]</code></td><td><code>s</code></td></tr>
+      <tr><td>السرعة</td><td><code>v</code></td><td><code>[L][T]⁻¹</code></td><td><code>m/s</code></td></tr>
+      <tr><td>التسارع</td><td><code>a</code></td><td><code>[L][T]⁻²</code></td><td><code>m/s²</code></td></tr>
+      <tr><td>القوة</td><td><code>F</code></td><td><code>[M][L][T]⁻²</code></td><td><code>N</code></td></tr>
+      <tr><td>الضغط</td><td><code>P</code></td><td><code>[M][L]⁻¹[T]⁻²</code></td><td><code>Pa</code></td></tr>
+      <tr><td>الطاقة</td><td><code>E</code></td><td><code>[M][L]²[T]⁻²</code></td><td><code>J</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- Q1 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-cyan">Q1</span>
+      <div class="prob-title">
+        <strong>إيجاد m و n في: s = k·aᵐ·tⁿ</strong>
+        <em>Find values of m and n by dimensional analysis</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-cyan">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>s = displacement (إزاحة) → [L]</li>
+          <li>a = acceleration (تسارع) → [L][T]⁻²</li>
+          <li>t = time (زمن) → [T]</li>
+          <li>k = constant — بلا أبعاد</li>
+          <li>المطلوب: m = ? , n = ?</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-cyan">s = k · aᵐ · tⁿ</div>
+        <div class="formula-desc">both sides must have same dimensions</div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">1</div>
+          <div class="step-text">الطرف الأيسر (LHS): <code>s → [L]¹[T]⁰</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">2</div>
+          <div class="step-text">الطرف الأيمن (RHS): <code>aᵐ·tⁿ = ([L][T]⁻²)ᵐ · [T]ⁿ = [L]ᵐ[T]^(n-2m)</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">3</div>
+          <div class="step-text">قارن الطرفين: <code>[L]¹ = [L]ᵐ  →  m = 1</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">4</div>
+          <div class="step-text">قارن T: <code>[T]⁰ = [T]^(n-2m)  →  n - 2m = 0  →  n = 2×1 = 2</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-cyan">✅ m = 1 , n = 2</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-cyan">Q2</span>
+      <div class="prob-title">
+        <strong>التحقق من: vf = vi + a·t</strong>
+        <em>Dimensional check of kinematic equation</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-cyan">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>vf = final velocity → [L][T]⁻¹</li>
+          <li>vi = initial velocity → [L][T]⁻¹</li>
+          <li>a = acceleration → [L][T]⁻²</li>
+          <li>t = time → [T]</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">1</div>
+          <div class="step-text">بُعد LHS: <code>vf → [L][T]⁻¹</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">2</div>
+          <div class="step-text">بُعد (a·t): <code>[L][T]⁻² × [T] = [L][T]⁻¹ ✓</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">3</div>
+          <div class="step-text">المقارنة: <code>[L][T]⁻¹ = [L][T]⁻¹ + [L][T]⁻¹</code> — الطرفان متساويان</div>
+        </div>
+      </div>
+      <div class="answer-box ans-cyan">✅ المعادلة صحيحة أبعادياً</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-cyan">Q3</span>
+      <div class="prob-title">
+        <strong>التحقق من: y = 2m·cos(kx)  حيث k = 2 m⁻¹</strong>
+        <em>Dimensional check of a trigonometric equation</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="note note-amber">
+        ⚠️ <strong>قاعدة ذهبية:</strong> حجة الدوال المثلثية (sin, cos, tan) والدوال الأسية (eˣ, ln) <strong>لازم تكون بلا بعد دائماً!</strong>
+      </div>
+      <div class="given-box border-cyan">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>y = displacement → [L]</li>
+          <li>m = length → [L]</li>
+          <li>k = 2 m⁻¹ → [L]⁻¹</li>
+          <li>x = position → [L]</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">1</div>
+          <div class="step-text">LHS: <code>y → [L]</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">2</div>
+          <div class="step-text">التحقق من (kx): <code>k·x = [L]⁻¹ × [L] = 1 (بلا بعد) ✓</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">3</div>
+          <div class="step-text">RHS: <code>2m·cos(kx) = [L] × (بلا بعد) = [L] ✓</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-cyan">✅ المعادلة صحيحة أبعادياً (بشرط x له بعد طول)</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-cyan">Q4</span>
+      <div class="prob-title">
+        <strong>أبعاد حجم المخروط الناقص (Frustum)</strong>
+        <em>Dimensional analysis of frustum volume formula</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-cyan">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>محيط الدائرة = 2πr</li>
+          <li>محيط المخروط الناقص = 2π(r₁+r₂)</li>
+          <li>حجم المخروط الناقص = π(r₁+r₂)[L² + (r₁-r₂)²]^(1/2)</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">1</div>
+          <div class="step-text">بُعد المحيط: <code>[L] ✓</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">2</div>
+          <div class="step-text">بُعد الصيغة الأولى للحجم: <code>[L]×[L²+L²]^(1/2) = [L]×[L] = [L]² ✗</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">3</div>
+          <div class="step-text">الصيغة الصحيحة: <code>V = (π/3)h(r₁²+r₁r₂+r₂²)</code> — الأبعاد: <code>[L]×[L²] = [L]³ ✓</code></div>
+        </div>
+      </div>
+      <div class="note note-green">✅ الحجم دائماً أبعاده [L]³ — لو طلع غير كده فيه خطأ في الصيغة</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-cyan">Q5</span>
+      <div class="prob-title">
+        <strong>أبعاد ثابت الجاذبية G</strong>
+        <em>Dimensions of Newton's gravitational constant G</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-cyan">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>F = G·m₁·m₂ / r²  (قانون نيوتن للجاذبية)</li>
+          <li>F → [M][L][T]⁻²</li>
+          <li>r = distance → [L]</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-cyan">G = F · r² / (m₁ · m₂)</div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">1</div>
+          <div class="step-text">اعزل G: <code>G = F·r² / (m₁·m₂)</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">2</div>
+          <div class="step-text">اكتب الأبعاد: <code>[M·L·T⁻²] × [L²] / ([M] × [M])</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">3</div>
+          <div class="step-text">بسّط: <code>[M·L³·T⁻²] / [M²] = [M⁻¹·L³·T⁻²]</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-cyan">G = [M⁻¹ L³ T⁻²] = m³/(kg·s²)</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-cyan">Q6</span>
+      <div class="prob-title">
+        <strong>تحويل مساحة غرفة: قدم مربع ← متر مربع</strong>
+        <em>Area conversion: ft² to m²</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-cyan">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>x = 8 ft ,  y = 12 ft</li>
+          <li>1 foot = 0.3048 m</li>
+          <li>المطلوب: Area بالمتر المربع</li>
+        </ul>
+      </div>
+      <div class="note note-amber">⚠️ لازم تحوّل الأبعاد للمتر الأول، ثم تحسب المساحة — مش تحسب المساحة بالقدم وتحوّلها!</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">1</div>
+          <div class="step-text">x = 8 × 0.3048 = <code>2.43 m</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">2</div>
+          <div class="step-text">y = 12 × 0.3048 = <code>3.65 m</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-cyan accent-cyan">3</div>
+          <div class="step-text">Area = 2.43 × 3.65 = <code>8.86 m²</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-cyan">Area = 8.86 m²</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ════════════════ SHEET 3 ════════════════ -->
+<section class="section" id="s3">
+  <div class="chapter-header ch-amber fade-in">
+    <span class="ch-icon">🔢</span>
+    <div class="ch-text">
+      <h2>Sheet 3 — الوحدات والكميات</h2>
+      <span>Units, Prefixes & Physical Quantities</span>
+    </div>
+    <span class="ch-count">8 مسائل</span>
+  </div>
+
+  <table class="data-table fade-in">
+    <thead><tr><th>البادئة</th><th>الرمز</th><th>القيمة</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><td>Giga</td><td><code>G</code></td><td><code>10⁹</code></td><td><code>25 G = 25×10⁹</code></td></tr>
+      <tr><td>Mega</td><td><code>M</code></td><td><code>10⁶</code></td><td><code>1 MV = 10⁶ V</code></td></tr>
+      <tr><td>Kilo</td><td><code>k</code></td><td><code>10³</code></td><td><code>1 km = 10³ m</code></td></tr>
+      <tr><td>Milli</td><td><code>m</code></td><td><code>10⁻³</code></td><td><code>1 mm = 10⁻³ m</code></td></tr>
+      <tr><td>Micro</td><td><code>μ</code></td><td><code>10⁻⁶</code></td><td><code>1 μm = 10⁻⁶ m</code></td></tr>
+      <tr><td>Nano</td><td><code>n</code></td><td><code>10⁻⁹</code></td><td><code>3 ns = 3×10⁻⁹ s</code></td></tr>
+      <tr><td>Pico</td><td><code>p</code></td><td><code>10⁻¹²</code></td><td><code>500 pC = 5×10⁻¹⁰ C</code></td></tr>
+      <tr><td>Femto</td><td><code>f</code></td><td><code>10⁻¹⁵</code></td><td><code>2.5 f = 2.5×10⁻¹⁵</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- Q1 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q1</span>
+      <div class="prob-title">
+        <strong>كتلة ووزن الهواء في غرفة</strong>
+        <em>Mass & Weight of Air in a Room</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-amber">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>أبعاد الغرفة: 4m × 5m × 3m</li>
+          <li>ρ_air = 1.29 kg/m³  (عند صفر درجة)</li>
+          <li>المطلوب: m = ? , W = ?</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-amber">ρ = m/V  →  m = ρ × V</div>
+        <div class="formula-desc">W = m × g</div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">1</div>
+          <div class="step-text">الحجم: <code>V = 4 × 5 × 3 = 60 m³</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">2</div>
+          <div class="step-text">الكتلة: <code>m = 1.29 × 60 = 77.4 kg</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">3</div>
+          <div class="step-text">الوزن: <code>W = 77.4 × 9.8 = 758.5 N</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-amber">m = 77.4 kg  ,  W = 758.5 N</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q2</span>
+      <div class="prob-title">
+        <strong>كثافة جسم أسطواني (الهواء)</strong>
+        <em>Density of Cylindrical Object</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-amber">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>h = 39×10⁻² m</li>
+          <li>d = 39×10⁻² m  →  r = 19.5×10⁻² m</li>
+          <li>m = 1 kg</li>
+          <li>المطلوب: ρ = ?</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">1</div>
+          <div class="step-text">حجم الأسطوانة: <code>V = π·r²·h = π×(0.195)²×(0.39) = 0.0465 m³</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">2</div>
+          <div class="step-text">الكثافة: <code>ρ = m/V = 1/0.0465 = 21.5 kg/m³</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-amber">ρ = 21.5 kg/m³</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q3</span>
+      <div class="prob-title">
+        <strong>كتلة كرة حديدية — d = 3 cm</strong>
+        <em>Mass of Iron Sphere</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-amber">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>d = 3×10⁻² m  →  r = 1.5×10⁻² m</li>
+          <li>ρ = 8920 kg/m³</li>
+          <li>المطلوب: m = ?</li>
+        </ul>
+      </div>
+      <div class="note note-amber">⚠️ لو أعطاك القطر d — اقسمه على 2 عشان تجيب r قبل ما تحسب الحجم!</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">1</div>
+          <div class="step-text">حجم الكرة: <code>V = (4/3)πr³ = (4/3)π(1.5×10⁻²)³ = 1.41×10⁻⁵ m³</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">2</div>
+          <div class="step-text">الكتلة: <code>m = ρ×V = 8920 × 1.41×10⁻⁵ = 0.126 kg</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-amber">m = 0.126 kg = 126 g</div>
+    </div>
+  </div>
+
+  <!-- Q4: Second iron sphere -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q4</span>
+      <div class="prob-title">
+        <strong>كتلة كرة حديدية — r = 18 cm</strong>
+        <em>Mass of Second Iron Sphere</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-amber">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>r = 18×10⁻² m = 0.18 m</li>
+          <li>ρ = 7860 kg/m³</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">1</div>
+          <div class="step-text"><code>V = (4/3)π(0.18)³ = (4/3)π×0.005832 = 0.02443 m³</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">2</div>
+          <div class="step-text"><code>m = 7860 × 0.02443 = 192 kg</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-amber">m = 192 kg</div>
+    </div>
+  </div>
+
+  <!-- Q5: Problem 9 prefixes -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q5</span>
+      <div class="prob-title">
+        <strong>تحويل البادئات — مسألة 9</strong>
+        <em>Prefix Conversions — Problem 9</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <table class="data-table">
+        <thead><tr><th>التعبير</th><th>بالبادئة</th><th>الشرح</th></tr></thead>
+        <tbody>
+          <tr><td><code>10⁶ Volt</code></td><td><code>1 MV</code></td><td>Mega = 10⁶</td></tr>
+          <tr><td><code>10⁻⁶ meter</code></td><td><code>1 μm</code></td><td>Micro = 10⁻⁶</td></tr>
+          <tr><td><code>5×10² days</code></td><td><code>0.5 k days</code></td><td>Kilo = 10³</td></tr>
+          <tr><td><code>3×10⁻⁹</code></td><td><code>3 nano</code></td><td>Nano = 10⁻⁹</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q6: Problem 10 prefixes -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q6</span>
+      <div class="prob-title">
+        <strong>تحويل البادئات — مسألة 10</strong>
+        <em>Prefix Conversions — Problem 10</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <table class="data-table">
+        <thead><tr><th>التعبير</th><th>النتيجة</th><th>الشرح</th></tr></thead>
+        <tbody>
+          <tr><td><code>35 mm</code></td><td><code>35×10⁻³ m</code></td><td>milli = 10⁻³</td></tr>
+          <tr><td><code>25 μV</code></td><td><code>25×10⁻⁶ V</code></td><td>micro = 10⁻⁶</td></tr>
+          <tr><td><code>250 mg</code></td><td><code>2.5×10⁻¹ g</code></td><td>milli gram</td></tr>
+          <tr><td><code>500 pC</code></td><td><code>5×10⁻¹⁰ C</code></td><td>pico = 10⁻¹²</td></tr>
+          <tr><td><code>2.5 femto</code></td><td><code>2.5×10⁻¹⁵</code></td><td>femto = 10⁻¹⁵</td></tr>
+          <tr><td><code>25 giga</code></td><td><code>25×10⁹</code></td><td>giga = 10⁹</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q7: Year to nanoseconds -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q7</span>
+      <div class="prob-title">
+        <strong>السنة بالنانو ثانية — مسألة 11</strong>
+        <em>1 Year in Nanoseconds</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">1</div>
+          <div class="step-text"><code>1 year = 365.25 days</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">2</div>
+          <div class="step-text"><code>× 24 h/day × 60 min/h × 60 s/min = 31,557,600 s = 3.156×10⁷ s</code></div>
+        </div>
+        <div class="step">
+          <div class="step-num bg-amber accent-amber">3</div>
+          <div class="step-text">تحويل للنانو ثانية: <code>1 s = 10⁹ ns  →  3.156×10⁷ × 10⁹ = 3.156×10¹⁶ ns</code></div>
+        </div>
+      </div>
+      <div class="answer-box ans-amber">1 year = 3.156 × 10¹⁶ nanoseconds</div>
+    </div>
+  </div>
+
+  <!-- Q8: km/m/mm conversions -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-amber">Q8</span>
+      <div class="prob-title">
+        <strong>تحويلات الطول الأساسية — مسألة 12</strong>
+        <em>Basic Length Conversions</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <table class="data-table">
+        <thead><tr><th>من</th><th>إلى</th><th>العلاقة</th></tr></thead>
+        <tbody>
+          <tr><td>1 km</td><td><code>10³ m</code></td><td>kilo = 10³</td></tr>
+          <tr><td>1 m</td><td><code>100 cm</code></td><td>1 m = 10² cm</td></tr>
+          <tr><td>1 km</td><td><code>10⁵ cm</code></td><td>10³ m × 10² cm/m</td></tr>
+          <tr><td>1 mm</td><td><code>10⁻³ m</code></td><td>milli = 10⁻³</td></tr>
+          <tr><td>1 km</td><td><code>10⁶ mm</code></td><td>10³ m × 10³ mm/m</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ════════════════ SHEET 4 ════════════════ -->
+<section class="section" id="s4">
+  <div class="chapter-header ch-green fade-in">
+    <span class="ch-icon">💧</span>
+    <div class="ch-text">
+      <h2>Sheet 4 — الضغط والسوائل</h2>
+      <span>Pressure & Fluid Mechanics</span>
+    </div>
+    <span class="ch-count">18 مسألة</span>
+  </div>
+
+  <div class="note note-amber fade-in">
+    ⚠️ <strong>قبل أي مسألة ضغط:</strong> حوّل كل الوحدات للنظام الدولي (متر، كيلوجرام، ثانية) قبل التعويض في أي قانون.
+  </div>
+
+  <table class="data-table fade-in">
+    <thead><tr><th>الثابت</th><th>القيمة</th></tr></thead>
+    <tbody>
+      <tr><td>g (تسارع الجاذبية)</td><td><code>9.8 m/s²</code></td></tr>
+      <tr><td>ρ_water</td><td><code>1000 kg/m³</code></td></tr>
+      <tr><td>ρ_seawater</td><td><code>1024 kg/m³</code></td></tr>
+      <tr><td>P_atmosphere</td><td><code>1.013×10⁵ Pa</code></td></tr>
+      <tr><td>ρ_mercury (زئبق)</td><td><code>13,600 kg/m³</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- Q1 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q1</span>
+      <div class="prob-title">
+        <strong>كثافة مكعب من مادة مجهولة</strong>
+        <em>Density of a Cube</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>m = 856×10⁻³ kg</li>
+          <li>L (side) = 5.35×10⁻² m</li>
+          <li>المطلوب: ρ = ?</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">V = L³ = (5.35×10⁻²)³ = <code>1.531×10⁻⁴ m³</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">ρ = m/V = 856×10⁻³ / 1.531×10⁻⁴ = <code>5590 kg/m³</code></div></div>
+      </div>
+      <div class="answer-box ans-green">ρ ≈ 5600 kg/m³</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q2</span>
+      <div class="prob-title">
+        <strong>الضغط تحت قدمي إنسان</strong>
+        <em>Pressure Under a Person's Feet</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>m = 50 kg</li>
+          <li>r = 0.5×10⁻² m (نصف قطر كل قدم)</li>
+          <li>المطلوب: P = ?</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-green">P = F/A = m·g / A</div>
+        <div class="formula-desc">F = weight | A = area of BOTH feet</div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">A₁ = π·r² = π×(0.5×10⁻²)² = <code>7.85×10⁻⁵ m²</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">A_total = 2 × A₁ = <code>1.57×10⁻⁴ m²</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">3</div><div class="step-text">P = 50×9.8 / 1.57×10⁻⁴ = <code>3.12×10⁶ Pa</code></div></div>
+      </div>
+      <div class="answer-box ans-green">P = 3.12×10⁶ Pa = 3.12 MPa</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q3</span>
+      <div class="prob-title">
+        <strong>الضغط الكلي من غاز ووزن — مسألة 5</strong>
+        <em>Total Pressure: Gas + Weight</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>P_gas = 200 kPa = 200×10³ Pa</li>
+          <li>A (one face) = 0.024 m²</li>
+          <li>عدد الوجوه = 4</li>
+          <li>المطلوب: W (الوزن الكلي)</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">A_total = 4 × 0.024 = <code>0.096 m²</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">W = P × A = 200×10³ × 0.096 = <code>19,200 N</code></div></div>
+      </div>
+      <div class="answer-box ans-green">W = 19,200 N = 19.2 kN</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q4</span>
+      <div class="prob-title">
+        <strong>الضغط عند عمق في البحر — مسألة 6</strong>
+        <em>Pressure at Ocean Depth</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>h = 1000 m</li>
+          <li>ρ = 1024 kg/m³</li>
+          <li>P₀ = 1.013×10⁵ Pa</li>
+          <li>d_window = 30×10⁻² m</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-green">P = P₀ + ρ·g·h</div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">P = 1.013×10⁵ + 1024×9.8×1000 = <code>1.014×10⁷ Pa</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">A = π×(0.15)² = <code>7.07×10⁻² m²</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">3</div><div class="step-text">F = P×A = 1.014×10⁷ × 7.07×10⁻² = <code>7.17×10⁵ N</code></div></div>
+      </div>
+      <div class="answer-box ans-green">P = 1.014×10⁷ Pa  ,  F = 7.17×10⁵ N</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q5</span>
+      <div class="prob-title">
+        <strong>الشد السطحي لحلقة — مسألة 7</strong>
+        <em>Surface Tension of a Ring</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>F = 840×10⁻³ N</li>
+          <li>r = 2.8×10⁻² m</li>
+          <li>المطلوب: γ = ?</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-green">γ = F / L  ,  L = 4πr  (inner + outer surface)</div>
+        <div class="formula-desc">الحلقة لها سطحان: داخلي وخارجي</div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">L = 4×π×2.8×10⁻² = <code>0.352 m</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">γ = 0.840 / 0.352 = <code>2.39 N/m</code></div></div>
+      </div>
+      <div class="answer-box ans-green">γ = 2.39 N/m</div>
+    </div>
+  </div>
+
+  <!-- Q6: Pascal -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q6</span>
+      <div class="prob-title">
+        <strong>قانون باسكال — المكبس الهيدروليكي — مسألة 9</strong>
+        <em>Pascal's Law — Hydraulic Press</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>A₁ = 3×10⁻⁴ m²</li>
+          <li>A₂ = 200×10⁻⁴ m²</li>
+          <li>F₂ = 15×10³ N</li>
+          <li>المطلوب: F₁ = ?</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-green">F₁/A₁ = F₂/A₂  →  F₁ = F₂ × A₁/A₂</div>
+        <div class="formula-desc">Pascal's Law: same pressure throughout</div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">F₁ = 15×10³ × (3×10⁻⁴)/(200×10⁻⁴) = 15000 × 0.015 = <code>225 N</code></div></div>
+      </div>
+      <div class="answer-box ans-green">F₁ = 225 N</div>
+    </div>
+  </div>
+
+  <!-- Q7: Atmosphere on window -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q7</span>
+      <div class="prob-title">
+        <strong>القوة الجوية على نافذة — مسألة 10</strong>
+        <em>Atmospheric Force on Window</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>d = 2.86×10⁻² m  →  r = 1.43×10⁻² m</li>
+          <li>P = 1.013×10⁵ Pa</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">A = π×r² = π×(1.43×10⁻²)² = <code>6.43×10⁻⁴ m²</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">F = P×A = 1.013×10⁵ × 6.43×10⁻⁴ = <code>65.1 N</code></div></div>
+      </div>
+      <div class="answer-box ans-green">F = 65.1 N</div>
+    </div>
+  </div>
+
+  <!-- Q8: Archimedes -->
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-green">Q8</span>
+      <div class="prob-title">
+        <strong>أرشميدس — وزن جسم داخل الماء</strong>
+        <em>Archimedes — Apparent Weight in Water</em>
+      </div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-green">
+        <h4>المعطيات</h4>
+        <ul>
+          <li>m = 1 kg</li>
+          <li>ρ_object = 2700 kg/m³</li>
+          <li>ρ_water = 1000 kg/m³</li>
+          <li>المطلوب: T في الهواء ثم T في الماء</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        <div class="formula accent-green">F_B = ρ_fluid × V × g</div>
+        <div class="formula-desc">T_water = m·g − F_B</div>
+      </div>
+      <div class="steps">
+        <div class="step"
