@@ -1472,4 +1472,159 @@ footer span { color: var(--cyan); }
         <div class="formula-desc">T_water = m·g − F_B</div>
       </div>
       <div class="steps">
+        <div class="step"><div class="step-num bg-green accent-green">1</div><div class="step-text">T_air = m·g = 1 × 9.8 = <code>9.8 N</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">2</div><div class="step-text">V = m / ρ_obj = 1 / 2700 = <code>3.70×10⁻⁴ m³</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">3</div><div class="step-text">F_B = 1000 × 3.70×10⁻⁴ × 9.8 = <code>3.63 N</code></div></div>
+        <div class="step"><div class="step-num bg-green accent-green">4</div><div class="step-text">T_water = 9.8 − 3.63 = <code>6.17 N</code></div></div>
+      </div>
+      <div class="answer-box ans-green">T_air = 9.8 N  |  T_water = 6.17 N</div>
+    </div>
+  </div>
+
+</section>
+<div class="section-divider"></div>
+
+<!-- ════════════════ SHEET 2 ════════════════ -->
+<section class="section" id="s2">
+  <div class="chapter-header ch-purple fade-in">
+    <span class="ch-icon">⚙️</span>
+    <div class="ch-text">
+      <h2>Sheet 2 — الإجهاد والانفعال</h2>
+      <span>Stress, Strain & Elasticity</span>
+    </div>
+    <span class="ch-count">3 مسائل</span>
+  </div>
+
+  <div class="note note-amber fade-in">
+    ⚠️ <strong>تذكر:</strong> الإجهاد = قوة ÷ مساحة | الانفعال = بلا وحدة | معامل يونج E = إجهاد ÷ انفعال
+  </div>
+
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-purple">Q1</span>
+      <div class="prob-title"><strong>إجهاد الشد في سلك</strong><em>Tensile Stress in a Wire</em></div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-purple"><h4>المعطيات</h4><ul><li>F = 200 N</li><li>d = 2×10⁻³ m → r = 1×10⁻³ m</li></ul></div>
+      <div class="formula-box"><div class="formula accent-purple">σ = F / A , A = π·r²</div></div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-purple accent-purple">1</div><div class="step-text">A = π×(10⁻³)² = <code>3.14×10⁻⁶ m²</code></div></div>
+        <div class="step"><div class="step-num bg-purple accent-purple">2</div><div class="step-text">σ = 200 / 3.14×10⁻⁶ = <code>6.37×10⁷ Pa</code></div></div>
+      </div>
+      <div class="answer-box ans-purple">σ = 6.37×10⁷ Pa = 63.7 MPa</div>
+    </div>
+  </div>
+
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-purple">Q2</span>
+      <div class="prob-title"><strong>معامل يونج لسلك فولاذ</strong><em>Young's Modulus — Steel Wire</em></div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-purple"><h4>المعطيات</h4><ul><li>L = 2 m , ΔL = 0.8×10⁻³ m</li><li>d = 1.5×10⁻³ m , F = 120 N</li></ul></div>
+      <div class="formula-box"><div class="formula accent-purple">E = (F/A) / (ΔL/L)</div></div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-purple accent-purple">1</div><div class="step-text">A = π×(0.75×10⁻³)² = <code>1.77×10⁻⁶ m²</code></div></div>
+        <div class="step"><div class="step-num bg-purple accent-purple">2</div><div class="step-text">σ = 120 / 1.77×10⁻⁶ = <code>6.78×10⁷ Pa</code></div></div>
+        <div class="step"><div class="step-num bg-purple accent-purple">3</div><div class="step-text">ε = 0.8×10⁻³ / 2 = <code>4×10⁻⁴</code></div></div>
+        <div class="step"><div class="step-num bg-purple accent-purple">4</div><div class="step-text">E = 6.78×10⁷ / 4×10⁻⁴ = <code>1.70×10¹¹ Pa</code></div></div>
+      </div>
+      <div class="answer-box ans-purple">E = 1.70×10¹¹ Pa = 170 GPa</div>
+    </div>
+  </div>
+
+  <div class="problem-card fade-in" onclick="toggleCard(this)">
+    <div class="problem-header">
+      <span class="prob-num num-purple">Q3</span>
+      <div class="prob-title"><strong>إجهاد القص</strong><em>Shear Stress</em></div>
+      <div class="prob-toggle">▼</div>
+    </div>
+    <div class="problem-body">
+      <div class="given-box border-purple"><h4>المعطيات</h4><ul><li>F = 5×10⁴ N</li><li>A = 0.1 m²</li></ul></div>
+      <div class="formula-box"><div class="formula accent-purple">τ = F / A</div></div>
+      <div class="steps">
+        <div class="step"><div class="step-num bg-purple accent-purple">1</div><div class="step-text">τ = 5×10⁴ / 0.1 = <code>5×10⁵ Pa</code></div></div>
+      </div>
+      <div class="answer-box ans-purple">τ = 5×10⁵ Pa = 500 kPa</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ════════════════ SUMMARY ════════════════ -->
+<section class="section" id="summary">
+  <div class="chapter-header ch-cyan fade-in">
+    <span class="ch-icon">📋</span>
+    <div class="ch-text"><h2>ملخص القوانين</h2><span>Formula Summary</span></div>
+  </div>
+  <div class="summary-grid">
+    <div class="summary-card fade-in"><div class="sc-label accent-cyan">الكثافة</div><div class="sc-formula accent-cyan">ρ = m / V</div><div class="sc-unit">kg/m³</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-green">الضغط</div><div class="sc-formula accent-green">P = F / A</div><div class="sc-unit">Pa = N/m²</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-green">ضغط السائل</div><div class="sc-formula accent-green">P = P₀ + ρgh</div><div class="sc-unit">Pa</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-green">باسكال</div><div class="sc-formula accent-green">F₁/A₁ = F₂/A₂</div><div class="sc-unit">Hydraulic Press</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-green">أرشميدس</div><div class="sc-formula accent-green">F_B = ρ·V·g</div><div class="sc-unit">N</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-green">الشد السطحي</div><div class="sc-formula accent-green">γ = F / L</div><div class="sc-unit">N/m</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-purple">معامل يونج</div><div class="sc-formula accent-purple">E = σ / ε</div><div class="sc-unit">Pa</div></div>
+    <div class="summary-card fade-in"><div class="sc-label accent-cyan">التحليل الأبعادي</div><div class="sc-formula accent-cyan">[LHS] = [RHS]</div><div class="sc-unit">Dimensional Check</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Delta Capital Physics · مسائل الفيزيا بالشرح الكامل</p>
+  <p style="margin-top:.5rem">BY <span>MOSTAFA SALLAM</span></p>
+</footer>
+
+<script>
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+window.addEventListener('scroll', () => {
+  const s = document.documentElement;
+  const prog = s.scrollTop / (s.scrollHeight - s.clientHeight);
+  document.getElementById('progress').style.transform = `scaleX(${prog})`;
+  const ids = ['s1','s3','s4','s2','summary'];
+  const dots = document.querySelectorAll('.toc-dot');
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top <= 200 && r.bottom > 200) {
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[i]) dots[i].classList.add('active');
+    }
+  });
+});
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+});
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cards = document.querySelectorAll('.problem-card');
+  let count = 0;
+  cards.forEach(card => {
+    const match = !q || card.textContent.toLowerCase().includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) count++;
+  });
+  document.getElementById('searchCount').textContent = q ? `${count} نتيجة` : '';
+}
+</script>
+</body>
+</html>
         <div class="step"
